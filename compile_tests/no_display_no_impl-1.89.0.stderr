@@ -1,0 +1,9 @@
+error[E0277]: `Error` doesn't implement `std::fmt::Display`
+ --> compile_tests/no_display_no_impl-1.89.0.rs:3:17
+  |
+3 | #[derive(Debug, onlyerror::Error)]
+  |                 ^^^^^^^^^^^^^^^^ the trait `std::fmt::Display` is not implemented for `Error`
+  |
+note: required by a bound in `std::error::Error`
+ --> $RUST/core/src/error.rs
+  = note: this error originates in the derive macro `onlyerror::Error` (in Nightly builds, run with -Z macro-backtrace for more info)

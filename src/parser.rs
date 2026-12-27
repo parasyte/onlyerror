@@ -136,7 +136,12 @@ impl Variant {
             ty
         } else {
             // Skip everything before ','
-            while input.expect_punct(',').is_err() {}
+            for tree in input.by_ref() {
+                if matches!(tree, TokenTree::Punct(p) if p.as_char() == ',') {
+                    break;
+                }
+            }
+
             VariantType::Unit
         };
 
